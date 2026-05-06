@@ -1,0 +1,77 @@
+{
+  "entities": {
+    "Service": {
+      "title": "Service",
+      "description": "A service offered by the barber shop",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "duration": { "type": "number", "description": "Duration in minutes" },
+        "imageUrl": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name", "price", "duration", "active"]
+    },
+    "Barber": {
+      "title": "Barber",
+      "description": "A professional working at the shop",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "bio": { "type": "string" },
+        "imageUrl": { "type": "string" },
+        "active": { "type": "boolean" }
+      },
+      "required": ["name", "active"]
+    },
+    "Appointment": {
+      "title": "Appointment",
+      "description": "A booking made by a customer",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "serviceId": { "type": "string" },
+        "barberId": { "type": "string" },
+        "startTime": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "cancelled", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "customerPhone", "serviceId", "barberId", "startTime", "status"]
+    },
+    "ShopSettings": {
+      "title": "Shop Settings",
+      "description": "General settings for the barber shop",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "address": { "type": "string" },
+        "phone": { "type": "string" },
+        "openingHours": { "type": "object" },
+        "isClosed": { "type": "boolean" }
+      }
+    }
+  },
+  "firestore": {
+    "services/{serviceId}": {
+      "schema": "Service",
+      "description": "Services offered"
+    },
+    "barbers/{barberId}": {
+      "schema": "Barber",
+      "description": "Team members"
+    },
+    "appointments/{appointmentId}": {
+      "schema": "Appointment",
+      "description": "Booking records"
+    },
+    "settings/general": {
+      "schema": "ShopSettings",
+      "description": "Global config"
+    }
+  }
+}
